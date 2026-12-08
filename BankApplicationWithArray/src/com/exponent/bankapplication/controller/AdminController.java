@@ -8,6 +8,7 @@ import com.exponent.bankapplication.serviceimpl.SBIImpl;
 public class AdminController {
 	public static void main(String[] args) {
 		System.out.println("*SBI bank Welcomes you to Online banking*\n");
+		SBIImpl.createFile();
 		Scanner sc = new Scanner(System.in);
 		boolean flag = true;
 		

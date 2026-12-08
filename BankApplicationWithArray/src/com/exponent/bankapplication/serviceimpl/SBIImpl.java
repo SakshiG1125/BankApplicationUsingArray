@@ -1,5 +1,7 @@
 package com.exponent.bankapplication.serviceimpl;
 
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
 import java.util.Scanner;
 
 import com.exponent.bankapplication.model.Account;
@@ -12,22 +14,29 @@ public class SBIImpl implements RBI {
 	// Array define
 	Account[] accounts = new Account[Constant.maxLength];
 	boolean isCreated = false;
+	static FileOutputStream file=null;//just define or initialize as null
 
+	public static void createFile() {
+		try {
+		file = new FileOutputStream("AccountDetails.txt");
+		}catch(Exception e){
+			
+		}
+	}
+	
+	
+	
 	@Override
 	public void createAccount() {
 		System.out.println("Enter the number of accounts you want to add: ");
 		int n = sc.nextInt();
 		for (int i = 0; i < n; i++) {
 			Account ac = new Account();
-//			System.out.println("Enter your Name: ");
-//			String name = sc.next();
-//			ac.setAccountHolderName(name);
+
 			String name = Validate.validateName();
 			ac.setAccountHolderName(name);
 
-//			System.out.println("Enter your Addhar number: ");
-//			ac.setAdharcardNumber(sc.next());
-			String aadharNo =Validate.validateAadhar();
+			String aadharNo = Validate.validateAadhar();
 			ac.setAdharcardNumber(aadharNo);
 
 			String panNumber = Validate.validatePanNumber();
@@ -36,12 +45,9 @@ public class SBIImpl implements RBI {
 			long contactNumber = Validate.validateContactNumber();
 			ac.setContact(contactNumber);
 
-//			System.out.println("Enter your valid Email-id: ");
-//			ac.setEmail(sc.next());	 
 			String email = Validate.validateEmail();
 			ac.setEmail(email);
 
-			
 			System.out.println("Enter account opening amount: ");
 			ac.setAccountBalance(sc.nextDouble());
 
@@ -50,6 +56,18 @@ public class SBIImpl implements RBI {
 			ac.setAccountNumber(accountNumber);
 
 			accounts[i] = ac;
+			try {
+//				FileOutputStream file = new FileOutputStream("AccountDetails.txt");
+				ObjectOutputStream obj = new ObjectOutputStream(file);
+				obj.writeObject(ac);
+				System.out.println("Serialization process completed successfully...");
+
+			} catch (Exception e) {
+				System.out.println("Exception occured in Serialization process");
+				e.printStackTrace();
+				
+			}
+
 			isCreated = true;
 
 		}
@@ -183,46 +201,47 @@ public class SBIImpl implements RBI {
 			for (Account ac : accounts) {
 				if (accontNo == ac.getAccountNumber()) {
 
-				while(true) {	
-					System.out.println("___________________________");
-					System.out.println("|  Update Account detail:  |");
-					System.out.println("----------------------------");
-					System.out.println("|1.| Update Contact number |");
-					System.out.println("|2.| Update Email Address  |");
-					System.out.println("|3.| Update both           |");
-					System.out.println("|4.| Exit                  |");
-					System.out.println("|__|_______________________|");
-					System.out.println("\nEnter your choice:        ");
+					while (true) {
+						System.out.println("___________________________");
+						System.out.println("|  Update Account detail:  |");
+						System.out.println("----------------------------");
+						System.out.println("|1.| Update Contact number |");
+						System.out.println("|2.| Update Email Address  |");
+						System.out.println("|3.| Update both           |");
+						System.out.println("|4.| Exit                  |");
+						System.out.println("|__|_______________________|");
+						System.out.println("\nEnter your choice:        ");
 
-					int ch = sc.nextInt();
-					
-					if (ch == 4) {
-	                    System.out.println("Exiting update menu...");
-	                    return;
-	                }
+						int ch = sc.nextInt();
 
-					if (ch < 1 || ch > 3) {
-						System.out.println("Invalid Choice");
-						continue;
+						if (ch == 4) {
+							System.out.println("Exiting update menu...");
+							return;
+						}
+
+						if (ch < 1 || ch > 3) {
+							System.out.println("Invalid Choice");
+							continue;
+						}
+
+						if (ch == 1 || ch == 3) {
+							System.out.println("Enter new Contact number: ");
+							long newContact = sc.nextLong();
+							ac.setContact(newContact);
+							System.out.println("Contact succesfully updated");
+
+						}
+
+						if (ch == 2 || ch == 3) {
+							System.out.println("Enter new Email Address: ");
+							String newEmail = sc.next();
+							ac.setEmail(newEmail);
+							System.out.println("Email succesfully updated");
+						}
+
 					}
-
-					if (ch == 1 || ch == 3) {
-						System.out.println("Enter new Contact number: ");
-						long newContact = sc.nextLong();
-						ac.setContact(newContact);
-						System.out.println("Contact succesfully updated");
-						
-					}
-
-					if (ch == 2 || ch == 3) {
-						System.out.println("Enter new Email Address: ");
-						String newEmail = sc.next();
-						ac.setEmail(newEmail);
-						System.out.println("Email succesfully updated");
-					}
-					
-				} 
-			}System.out.println("Account number not found");
+				}
+				System.out.println("Account number not found");
 			}
 		} else {
 			System.out.println("You need to first create the account.");

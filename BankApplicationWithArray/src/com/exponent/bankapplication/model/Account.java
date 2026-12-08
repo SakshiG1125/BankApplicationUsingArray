@@ -1,6 +1,8 @@
 package com.exponent.bankapplication.model;
 
-public class Account {
+import java.io.Serializable;
+
+public class Account implements Serializable{
 	private long accountNumber;
 	private String accountHolderName;
 	private String adharcardNumber;
